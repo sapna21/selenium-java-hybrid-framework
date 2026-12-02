@@ -1,0 +1,3 @@
+username,password,scenario
+tomsmith,SuperSecretPassword!,validLogin
+invaliduser,wrongpassword,invalidLogin
