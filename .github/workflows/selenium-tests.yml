@@ -1,5 +1,5 @@
 
-name: Selenium Test Automation
+name: UI and API Test Automation
 
 on:
   push:
@@ -25,6 +25,9 @@ jobs:
 
       - name: Run Selenium TestNG Suite
         run: mvn clean test -Dheadless=true -Dsurefire.suiteXmlFiles=testng.xml
+        
+      - name: Run REST Assured API TestNG Suite
+        run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=qa
         
      
       - name: Upload Test Reports and Screenshots
