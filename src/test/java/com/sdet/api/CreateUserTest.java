@@ -6,39 +6,60 @@ import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
+import com.sdet.apiUtils.APIExtentReport;
 
-import static io.restassured.RestAssured.*;
 import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
 
 public class CreateUserTest {
 
     @Test
     public void verifyCreateUser() {
 
+        // Given: Prepare request body
         String requestBody = "{"
                 + "\"name\":\"Sapna\","
                 + "\"username\":\"sdetuser\","
                 + "\"email\":\"sdetuser@example.com\""
                 + "}";
+        
+        APIExtentReport.logRequestBody(requestBody);
 
-       Response response = given()
-            .spec(APIBase.getRequestSpecification())
-            .body(requestBody)
+        // When: Send POST request
+        Response response = given()
+                .spec(APIBase.getRequestSpecification())
+                .body(requestBody)
+                .when()
+                .post(APIEndpoints.USERS);
+        
+        APIExtentReport.logResponseBody(response.asPrettyString());//It formats the JSON response with indentation, making it easier to read in the HTML report.
 
-        .when()
-            .post(APIEndpoints.USERS);
-       
-       int userId = response.jsonPath().getInt("id"); 
-       
-       System.out.println("Created User ID: " + userId);
-       Assert.assertEquals(response.statusCode(), 201);
-       Assert.assertTrue(userId > 0);
-       
-       
+        // Extract generated user ID
+        int userId = response.jsonPath().getInt("id");
 
-       
+        System.out.println("Created User ID: " + userId);
+
+        // Log API details in Extent Report
+        APIExtentReport.logAPIDetails(
+                "POST",
+                APIEndpoints.USERS,
+                response.getStatusCode()
+        );
+        
+        APIExtentReport.logResponseTime(response.getTime());
+        
+        APIExtentReport.validateResponseTime(response.getTime());
+
+        APIExtentReport.logInfo("Created User ID: " + userId);
+
+        // Then: Validate response
+        Assert.assertEquals(response.statusCode(), 201);
+
+        Assert.assertTrue(userId > 0);
     }
 }
+
 
 
 //response stores the API response.

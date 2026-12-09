@@ -4,10 +4,13 @@ package com.sdet.api;
 
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
+import com.sdet.apiUtils.APIExtentReport;
 
 import static io.restassured.RestAssured.*;
-import static org.hamcrest.Matchers.*;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
+import io.restassured.response.Response;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class GetUserTest {
@@ -16,18 +19,59 @@ public class GetUserTest {
 	
 	public void verifyGetUser() {
 		
-		given()
+		
+		// Given: Prepare the request
+	    Response response =	given()
 			.spec(APIBase.getRequestSpecification())
-		.when()
-			.get(APIEndpoints.SINGLE_USER,1)
-		.then()
-		.statusCode(200) 
-		.body("id", equalTo(1)) 
-		.body("name",equalTo("Leanne Graham")) 
-		.body("username", equalTo("Bret")) 
-		.body("email",equalTo("Sincere@april.biz"))
-		;
+			
 
+        // When: Send GET request	
+		.when()
+			.get(APIEndpoints.SINGLE_USER,1);
+	    
+	    
+		
+		// Capture API details in Extent Report
+	    
+	    	APIExtentReport.logResponseBody(response.asPrettyString());
+	    
+			APIExtentReport.logAPIDetails(
+			        "GET",
+			        "/users/1",
+			        response.getStatusCode()
+			);
+			
+			APIExtentReport.logResponseTime(response.getTime());//get response time
+			
+			APIExtentReport.validateResponseTime(response.getTime()); //validate response time
+			
+			
+			// Then: Validate response
+			 Assert.assertEquals(response.getStatusCode(), 200);
+
+		        Assert.assertEquals(
+		                response.jsonPath().getInt("id"), 1
+		        );
+
+		        Assert.assertEquals(
+		                response.jsonPath().getString("name"),
+		                "Leanne Graham"
+		        );
+
+		        Assert.assertEquals(
+		                response.jsonPath().getString("username"),
+		                "Bret"
+		        );
+
+		        Assert.assertEquals(
+		                response.jsonPath().getString("email"),
+		                "Sincere@april.biz"
+		        );
+		        
+		     // Validate JSON response structure
+		        response.then()
+		                .assertThat()
+		                .body(matchesJsonSchemaInClasspath("user-schema.json"));
 	}
 	
 	

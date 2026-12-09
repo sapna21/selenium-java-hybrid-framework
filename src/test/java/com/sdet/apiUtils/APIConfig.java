@@ -42,6 +42,16 @@ public class APIConfig {
     	
         return properties.getProperty(environment + ".baseURI");
     }
+    
+    public static long getResponseTimeThreshold() {
+        return Long.parseLong(
+            properties.getProperty("response.time.threshold", "2000")
+        );
+    }
+    
+   // Reads response.time.threshold from api.properties.
+	//Converts the value from String into a long.
+	//Uses 2000 ms as a fallback if the property is missing.
 	
     
 }

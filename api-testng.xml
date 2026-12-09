@@ -2,13 +2,35 @@
 
 <suite name="SDET API Test Suite">
 
+	<listeners>
+    	<listener class-name="com.sdet.apiUtils.APIReportListener"/>
+	</listeners>
+
     <test name="API Tests">
 
+
+      
         <classes>
+        
+          			<!-- CRUD and validation tests -->
+          	
             <class name="com.sdet.api.GetUserTest"/>
+            <class name="com.sdet.api.GetInvalidUserTest"/>
             <class name="com.sdet.api.CreateUserTest"/>
+           <!-- <class name="com.sdet.api.CreateUserInvalidTest"/> --> 
             <class name="com.sdet.api.UpdateUserTest"/>
             <class name="com.sdet.api.DeleteUserTest"/>
+          
+          
+                      <!-- Authentication tests -->
+                      
+            <class name="com.sdet.api.BasicAuthTest"/>
+            <class name="com.sdet.api.BearerTokenAuthTest"/>
+            <class name="com.sdet.api.OAuth2ClientCredentialsTest"/>
+            <class name="com.sdet.api.JWTAuthenticationTest"/>
+            <class name="com.sdet.api.APIKeyAuthenticationTest"/>         
+            
+            
         </classes>
 
     </test>

@@ -1,35 +1,64 @@
 package com.sdet.api;
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
+import com.sdet.apiUtils.APIExtentReport;
 
-import static io.restassured.RestAssured.*;
-import static org.hamcrest.Matchers.*;
+import io.restassured.response.Response;
+
+import static io.restassured.RestAssured.given;
 
 public class UpdateUserTest {
 
     @Test
     public void verifyUpdateUser() {
 
+        // Given: Prepare request body
         String requestBody = "{"
                 + "\"email\":\"updated@example.com\""
                 + "}";
 
-        given()
-            .spec(APIBase.getRequestSpecification())
-            .body(requestBody)
+        
+        APIExtentReport.logRequestBody(requestBody);
 
-        .when()
-            .patch(APIEndpoints.SINGLE_USER,1)
+        // When: Send PATCH request
+        Response response = given()
+                .spec(APIBase.getRequestSpecification())
+                .body(requestBody)
+                .when()
+                .patch(APIEndpoints.SINGLE_USER, 1);
 
-        .then()
-            .statusCode(200)
-            .body("email", equalTo("updated@example.com"));
+        // Log API details in Extent Report
+        
+        APIExtentReport.logResponseBody(response.asPrettyString());
+        
+        APIExtentReport.logAPIDetails(
+                "PATCH",
+                "/users/1",
+                response.getStatusCode()
+        );
+        
+        APIExtentReport.logResponseTime(response.getTime());
+        
+        APIExtentReport.validateResponseTime(response.getTime());
+
+        APIExtentReport.logInfo(
+                "Updated Email: "
+                + response.jsonPath().getString("email")
+        );
+
+        // Then: Validate response
+        Assert.assertEquals(response.getStatusCode(), 200);
+
+        Assert.assertEquals(
+                response.jsonPath().getString("email"),
+                "updated@example.com"
+        );
     }
 }
-
 
 
 
