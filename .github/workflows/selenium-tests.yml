@@ -28,7 +28,9 @@ jobs:
         
       - name: Run REST Assured API TestNG Suite
         run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=qa
-        
+        env:
+          API_USERNAME: ${{ secrets.API_USERNAME }}
+          API_PASSWORD: ${{ secrets.API_PASSWORD }}
      
       - name: Upload Test Reports and Screenshots
         if: always()

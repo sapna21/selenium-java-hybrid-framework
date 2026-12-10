@@ -51,7 +51,10 @@ public class BasicAuthTest {
 		 * given() .auth() .preemptive() .basic("apiuser", "secret123")
 		 */
             
-        AuthUtils.basicAuth("apiuser", "secret123")
+		/*
+		 * AuthUtils.basicAuth("apiuser", "secret123")
+		 */ 
+        AuthUtils.basicAuthFromEnvironment()
 
         .when()
             .get("http://localhost:8089/employees")

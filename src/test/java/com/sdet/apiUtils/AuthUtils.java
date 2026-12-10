@@ -33,6 +33,29 @@ public class AuthUtils {
                 .basic(username, password);
     }
     
+    //BasicAuth from environment variable
+    public static RequestSpecification basicAuthFromEnvironment() {
+
+        String username = EnvironmentConfig.getAPIUsername();
+        String password = EnvironmentConfig.getAPIPassword();
+        
+        if (username == null || password == null) {
+            throw new IllegalStateException(
+                "API username or password environment variable is missing."
+            );
+        }
+
+        return given()
+                .auth()
+                .preemptive()
+                .basic(username, password);
+        
+        
+    }
+    
+    
+    
+    
     //Oauth2
     public static RequestSpecification oauth2(String accessToken) {
 
@@ -40,4 +63,7 @@ public class AuthUtils {
                 .auth()
                 .oauth2(accessToken);
     }
+    
+    
+    
 }
