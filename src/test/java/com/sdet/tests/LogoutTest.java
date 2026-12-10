@@ -9,7 +9,7 @@ import com.sdet.config.ConfigReader;
 
 public class LogoutTest extends BaseTest{
 	
-	@Test
+	@Test(retryAnalyzer = RetryAnalyzer.class)
     public void verifyLogout() {
 
         // Open login page

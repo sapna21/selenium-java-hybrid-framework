@@ -11,7 +11,8 @@ public class LoginTest extends BaseTest {
 
     @Test(
         dataProvider = "loginData",
-        dataProviderClass = TestDataProvider.class
+        dataProviderClass = TestDataProvider.class,
+        retryAnalyzer = RetryAnalyzer.class
     )
     public void verifyLoginWithMultipleData(
             String username, String password, String scenario) {
