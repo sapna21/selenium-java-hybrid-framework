@@ -1,4 +1,4 @@
-package com.sdet.tests;
+package com.sdet.testUtils;
 
 import java.util.List;
 

@@ -7,7 +7,6 @@ import org.testng.annotations.Test;
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
 import com.sdet.apiUtils.APIExtentReport;
-import com.sdet.tests.RetryAnalyzer;
 
 import io.restassured.response.Response;
 
@@ -15,7 +14,7 @@ import static io.restassured.RestAssured.given;
 
 public class CreateUserTest {
 
-    @Test(retryAnalyzer = RetryAnalyzer.class)
+    @Test
     public void verifyCreateUser() {
 
         // Given: Prepare request body

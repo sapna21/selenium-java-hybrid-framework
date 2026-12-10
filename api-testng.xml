@@ -4,6 +4,8 @@
 
 	<listeners>
     	<listener class-name="com.sdet.apiUtils.APIReportListener"/>
+    	<listener class-name="com.sdet.testUtils.RetryTransformer"/>
+    	<listener class-name="com.sdet.testUtils.TestListener"/>
 	</listeners>
 
     <test name="API Tests">

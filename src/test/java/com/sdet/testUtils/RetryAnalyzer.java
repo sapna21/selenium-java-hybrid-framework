@@ -1,5 +1,5 @@
 
-package com.sdet.tests;
+package com.sdet.testUtils;
 
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;

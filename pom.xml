@@ -60,6 +60,8 @@
 		    <scope>test</scope>
 		</dependency>
 		
+		<!--json-schema-validator dependency-->
+		
 		<dependency>
 		    <groupId>io.rest-assured</groupId>
 		    <artifactId>json-schema-validator</artifactId>
@@ -67,11 +69,22 @@
 		    <scope>test</scope>
 		</dependency>
 		
+		
+		<!--wiremock dependency-->
+		
 		<dependency>
 		    <groupId>org.wiremock</groupId>
 		    <artifactId>wiremock</artifactId>
 		    <version>3.13.1</version>
 		    <scope>test</scope>
+		</dependency>
+		
+		<!--Allure TestNG dependency-->
+		
+		<dependency>
+		    <groupId>io.qameta.allure</groupId>
+		    <artifactId>allure-testng</artifactId>
+		    <version>2.32.0</version>
 		</dependency>
 
   </dependencies>
@@ -97,6 +110,14 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.3.0</version>
         </plugin>
+        
+		<!--Allure Maven plugin-->
+
+        <plugin>
+		    <groupId>io.qameta.allure</groupId>
+		    <artifactId>allure-maven</artifactId>
+		    <version>2.14.0</version>
+		</plugin>
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.4.2</version>

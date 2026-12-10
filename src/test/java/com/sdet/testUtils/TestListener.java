@@ -1,4 +1,4 @@
-package com.sdet.tests;
+package com.sdet.testUtils;
 
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -9,6 +9,11 @@ import com.sdet.config.ConfigReader;
 import com.sdet.driver.DriverManager;
 import com.sdet.utilities.ScreenshotUtil;
 import com.sdet.utilities.ExtentReportManager;
+
+import io.qameta.allure.Allure;
+import java.io.ByteArrayInputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class TestListener implements ITestListener{  //	TestNG listener interface
 	
@@ -73,6 +78,16 @@ public class TestListener implements ITestListener{  //	TestNG listener interfac
 		                    screenshotPath
 		            );
 
+		            System.out.println(
+		                    "Failure screenshot saved: " + screenshotPath
+		            );
+		            
+		            Allure.addAttachment(
+		                    "Failure Screenshot",
+		                    new ByteArrayInputStream(
+		                            Files.readAllBytes(Paths.get(screenshotPath))  //screenshotPath stores its file location.
+		                    )
+		            );
 		            System.out.println(
 		                    "Failure screenshot saved: " + screenshotPath
 		            );

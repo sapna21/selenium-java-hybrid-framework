@@ -12,11 +12,10 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import com.sdet.tests.RetryAnalyzer;
 
 public class GetUserTest {
 	
-	@Test(retryAnalyzer = RetryAnalyzer.class)
+	@Test
 	
 	public void verifyGetUser() {
 		

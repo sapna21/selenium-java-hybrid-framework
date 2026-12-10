@@ -49,6 +49,7 @@ jobs:
           path: |
             target/surefire-reports/
             test-output/
+            target/allure-results/
           if-no-files-found: warn
           retention-days: 7
 

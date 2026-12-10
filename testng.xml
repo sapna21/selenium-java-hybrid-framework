@@ -6,7 +6,8 @@
        thread-count="2">
        
     <listeners>
-   		 <listener class-name="com.sdet.tests.TestListener"/>
+   		 <listener class-name="com.sdet.testUtils.TestListener"/>
+   		 <listener class-name="com.sdet.testUtils.RetryTransformer"/>
 	</listeners>
 
     <test name="UI Automation Tests">

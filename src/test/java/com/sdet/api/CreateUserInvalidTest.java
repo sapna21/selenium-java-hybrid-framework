@@ -5,7 +5,6 @@ import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
-import com.sdet.tests.RetryAnalyzer;
 
 import io.restassured.response.Response;
 
@@ -13,7 +12,7 @@ import static io.restassured.RestAssured.given;
 
 public class CreateUserInvalidTest {
 
-    @Test(retryAnalyzer = RetryAnalyzer.class)
+    @Test
     public void verifyCreateUserWithoutEmail() {
 
         // Given: Prepare request with missing email

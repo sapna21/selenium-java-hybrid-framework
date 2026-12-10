@@ -6,14 +6,13 @@ import org.testng.annotations.Test;
 import com.sdet.base.BaseTest;
 import com.sdet.config.ConfigReader;
 import com.sdet.pages.LoginPage;
+import com.sdet.testUtils.TestDataProvider;
 
 public class LoginTest extends BaseTest {
 
     @Test(
         dataProvider = "loginData",
-        dataProviderClass = TestDataProvider.class,
-        retryAnalyzer = RetryAnalyzer.class
-    )
+        dataProviderClass = TestDataProvider.class)
     public void verifyLoginWithMultipleData(
             String username, String password, String scenario) {
 
@@ -38,7 +37,7 @@ public class LoginTest extends BaseTest {
 
         } else if (scenario.equalsIgnoreCase("invalidLogin")) {
 
-            Assert.assertTrue(
+            Assert.assertTrue( 
                 message.contains("Your username is invalid!"),
                 "Invalid login validation failed"
             );
@@ -49,19 +48,16 @@ public class LoginTest extends BaseTest {
             "Executed scenario: " + scenario
         );
     }
+
+
+   
+	/*
+	 * @Test public void verifyScreenshotOnFailure() {
+	 * 
+	 * getDriver().get( ConfigReader.getProperty("url") );
+	 * 
+	 * Assert.fail("Intentional failure to test screenshot capture"); }
+	 */
+
+
 }
-
-
-//    
-//    @Test
-//    public void verifyScreenshotOnFailure() {
-//
-//        getDriver().get(
-//            ConfigReader.getProperty("url")
-//        );
-//
-//        Assert.fail("Intentional failure to test screenshot capture");
-//    }
-//	
-
-
