@@ -24,15 +24,18 @@ jobs:
           cache: maven
 
       - name: Run Selenium TestNG Suite
+        if: always()
         run: mvn clean test -Dheadless=true -Dsurefire.suiteXmlFiles=testng.xml
         
       - name: Run REST Assured API Tests - QA
+        if: always()
         run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=qa
         env:
           API_USERNAME: ${{ secrets.API_USERNAME }}
           API_PASSWORD: ${{ secrets.API_PASSWORD }}
 
       - name: Run REST Assured API Tests - Staging
+        if: always()
         run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=staging
         env:
           API_USERNAME: ${{ secrets.API_USERNAME }}
