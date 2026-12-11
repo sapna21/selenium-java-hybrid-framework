@@ -13,6 +13,10 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import io.qameta.allure.Allure;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+
 public class GetUserTest {
 	
 	@Test
@@ -30,6 +34,26 @@ public class GetUserTest {
 			.get(APIEndpoints.SINGLE_USER,1);
 	    
 	    
+		// creates attachment named API Request in Allure Report
+	    
+	    Allure.addAttachment(
+	            "API Request",
+	            "GET /users/1"
+	    );
+	    
+	    Allure.addAttachment(
+	            "API Response Status",
+	            String.valueOf(response.getStatusCode())
+	    );
+	    
+	    Allure.addAttachment(
+	            "API Response Body",
+	            "application/json",
+	            new ByteArrayInputStream(
+	                    response.asPrettyString().getBytes(StandardCharsets.UTF_8)
+	            ),
+	            ".json"
+	    );
 		
 		// Capture API details in Extent Report
 	    
