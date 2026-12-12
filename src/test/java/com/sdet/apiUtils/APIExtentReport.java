@@ -24,8 +24,10 @@ public class APIExtentReport {
     }
 
     public static void createTest(String testName) {
-        ExtentTest test = extent.createTest(testName);
-        extentTest.set(test);
+    	 if (extent != null) {
+	        ExtentTest test = extent.createTest(testName);
+	        extentTest.set(test);
+    	 }
     }
 
     public static ExtentTest getTest() {

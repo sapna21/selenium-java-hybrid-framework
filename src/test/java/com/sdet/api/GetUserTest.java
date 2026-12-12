@@ -29,7 +29,7 @@ public class GetUserTest {
 			
 			
 			// Then: Validate response
-			 Assert.assertEquals(response.getStatusCode(), 200);
+			 Assert.assertEquals(response.getStatusCode(), 200, "Expected HTTP status code 200");
 
 		        Assert.assertEquals(
 		                response.jsonPath().getInt("id"), 1

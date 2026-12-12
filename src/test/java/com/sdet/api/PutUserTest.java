@@ -1,3 +1,4 @@
+
 package com.sdet.api;
 
 import org.testng.Assert;
@@ -18,17 +19,27 @@ public class PutUserTest {
     @Description("Verify that PUT request updates the user details")
     public void verifyPutUser() {
 
+        // Given: Prepare request body
         String requestBody = "{"
                 + "\"name\":\"Updated User\","
                 + "\"username\":\"updateduser\","
                 + "\"email\":\"updated@example.com\""
                 + "}";
 
+        // When: Send PUT request
         Response response = userAPI.putUser(1, requestBody);
 
-        Assert.assertEquals(response.getStatusCode(), 200);
-        Assert.assertEquals(response.jsonPath().getString("name"), "Updated User");
-        Assert.assertEquals(response.jsonPath().getString("username"), "updateduser");
-        Assert.assertEquals(response.jsonPath().getString("email"), "updated@example.com");
+        // Then: Validate response
+        Assert.assertEquals(response.getStatusCode(), 200,
+                "Expected HTTP status code 200");
+
+        Assert.assertEquals(response.jsonPath().getString("name"),
+                "Updated User", "Name should be updated");
+
+        Assert.assertEquals(response.jsonPath().getString("username"),
+                "updateduser", "Username should be updated");
+
+        Assert.assertEquals(response.jsonPath().getString("email"),
+                "updated@example.com", "Email should be updated");
     }
 }

@@ -1,3 +1,4 @@
+
 package com.sdet.api;
 
 import org.testng.Assert;
@@ -6,30 +7,38 @@ import org.testng.annotations.Test;
 import com.sdet.apiUtils.UserAPI;
 
 import io.restassured.response.Response;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
 
+@Feature("User API")
 public class UpdateUserTest {
 
-	private UserAPI userAPI = new UserAPI();
+    private UserAPI userAPI = new UserAPI();
+
     @Test
+    @Description("Verify that PATCH request updates the user's email")
     public void verifyUpdateUser() {
 
-       
+        // Given: Prepare request body
         String requestBody = "{"
                 + "\"email\":\"updated@example.com\""
                 + "}";
 
+        // When: Send PATCH request
         Response response = userAPI.patchUser(1, requestBody);
-      
 
         // Then: Validate response
-        Assert.assertEquals(response.getStatusCode(), 200);
+        Assert.assertEquals(response.getStatusCode(), 200,
+                "Expected HTTP status code 200");
 
         Assert.assertEquals(
                 response.jsonPath().getString("email"),
-                "updated@example.com"
+                "updated@example.com",
+                "Email should be updated successfully"
         );
     }
 }
+
 
 
 
