@@ -14,18 +14,21 @@ public class APIReportListener implements ITestListener {
     @Override
     public void onTestStart(ITestResult result) {
         APIExtentReport.createTest(result.getMethod().getMethodName());
-        APIExtentReport.logInfo("API test execution started");
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        APIExtentReport.logPass("Test passed successfully");
+        APIExtentReport.getTest().pass("API test passed");
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
-        APIExtentReport.logFail(
-                "Test failed: " + result.getThrowable().getMessage());
+        APIExtentReport.getTest().fail(result.getThrowable());
+    }
+
+    @Override
+    public void onTestSkipped(ITestResult result) {
+        APIExtentReport.getTest().skip("API test skipped");
     }
 
     @Override

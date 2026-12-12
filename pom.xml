@@ -2,6 +2,8 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
+  
+  
 
   <groupId>com.sdet</groupId>
   <artifactId>selenium-java-hybrid-framework</artifactId>
@@ -16,6 +18,7 @@
     <maven.compiler.release>17</maven.compiler.release>
     <selenium.version>4.39.0</selenium.version>
     <testng.version>7.11.0</testng.version>
+     <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
   </properties>
 
   <dependencyManagement>
@@ -86,6 +89,12 @@
 		    <artifactId>allure-testng</artifactId>
 		    <version>2.32.0</version>
 		</dependency>
+		
+		<dependency>
+		    <groupId>org.aspectj</groupId>
+		    <artifactId>aspectjweaver</artifactId>
+		    <version>1.9.22.1</version>
+		</dependency>
 
   </dependencies>
 
@@ -110,7 +119,8 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.3.0</version>
         </plugin>
-        
+       
+		
 		<!--Allure Maven plugin-->
 
         <plugin>
@@ -118,13 +128,23 @@
 		    <artifactId>allure-maven</artifactId>
 		    <version>2.14.0</version>
 		</plugin>
+		
+		<!--<plugin>
+		    <groupId>io.qameta.allure</groupId>
+		    <artifactId>allure-maven</artifactId>
+		    <version>2.14.0</version>
+		    <configuration>
+		        <reportDirectory>${project.build.directory}/allure-report</reportDirectory>
+		    </configuration>
+		</plugin>-->
+		
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <version>3.4.2</version>
         </plugin>
         <plugin>
           <artifactId>maven-install-plugin</artifactId>
-          <version>3.1.2</version>
+          <version>3.1.2</version> 
         </plugin>
         <plugin>
           <artifactId>maven-deploy-plugin</artifactId>
@@ -141,5 +161,44 @@
         </plugin>
       </plugins>
     </pluginManagement>
+    
+	    <plugins>
+	    	<plugin>
+		        <groupId>org.apache.maven.plugins</groupId>
+		        <artifactId>maven-surefire-plugin</artifactId>
+	
+		
+		        <configuration>
+					<argLine>-javaagent:${settings.localRepository}/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar</argLine>
+		            <suiteXmlFiles>
+		                <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+		            </suiteXmlFiles>
+		
+		            <systemPropertyVariables>
+		                <allure.results.directory>${allure.results.directory}</allure.results.directory>
+		            </systemPropertyVariables>
+		        </configuration>
+		    </plugin>
+		</plugins>
   </build>
+  
+	<profiles>
+		
+	    <profile>
+	        <id>ui</id>
+	        <properties>
+	            <suiteXmlFile>testng.xml</suiteXmlFile>
+	            <allure.results.directory>${project.build.directory}/allure-results-ui</allure.results.directory>
+	        </properties>
+	    </profile>
+	    
+	    <profile>
+		    <id>api</id>
+		    <properties>
+		        <suiteXmlFile>api-testng.xml</suiteXmlFile>
+		        <allure.results.directory>${project.build.directory}/allure-results-api</allure.results.directory>
+		    </properties>
+		</profile>
+		
+	</profiles>
 </project>

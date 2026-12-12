@@ -3,8 +3,8 @@
 <suite name="SDET API Test Suite">
 
 	<listeners>
-    	<listener class-name="com.sdet.apiUtils.APIReportListener"/>
     	<listener class-name="com.sdet.testUtils.RetryTransformer"/>
+    	<listener class-name="com.sdet.apiUtils.APIReportListener"/>
 	</listeners>
 
     <test name="API Tests">
@@ -20,6 +20,7 @@
             <class name="com.sdet.api.CreateUserTest"/>
            <!-- <class name="com.sdet.api.CreateUserInvalidTest"/> --> 
             <class name="com.sdet.api.UpdateUserTest"/>
+            <class name="com.sdet.api.PutUserTest"/>
             <class name="com.sdet.api.DeleteUserTest"/>
           
           

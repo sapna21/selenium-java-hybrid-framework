@@ -2,72 +2,30 @@
 package com.sdet.api;
 
 
-import com.sdet.apiUtils.APIBase;
-import com.sdet.apiUtils.APIEndpoints;
-import com.sdet.apiUtils.APIExtentReport;
+import com.sdet.apiUtils.UserAPI;
 
-import static io.restassured.RestAssured.*;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import io.qameta.allure.Allure;
-import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
 
+
+@Feature("User API") //groups related tests in Allure.
 public class GetUserTest {
 	
-	@Test
 	
+	private UserAPI userAPI = new UserAPI();
+	
+	@Test
+	@Description("Verify that GET user API returns the correct user details") //explains the purpose of the test in the report.
 	public void verifyGetUser() {
 		
-		
-		// Given: Prepare the request
-	    Response response =	given()
-			.spec(APIBase.getRequestSpecification())
-			
-
-        // When: Send GET request	
-		.when()
-			.get(APIEndpoints.SINGLE_USER,1);
-	    
-	    
-		// creates attachment named API Request in Allure Report
-	    
-	    Allure.addAttachment(
-	            "API Request",
-	            "GET /users/1"
-	    );
-	    
-	    Allure.addAttachment(
-	            "API Response Status",
-	            String.valueOf(response.getStatusCode())
-	    );
-	    
-	    Allure.addAttachment(
-	            "API Response Body",
-	            "application/json",
-	            new ByteArrayInputStream(
-	                    response.asPrettyString().getBytes(StandardCharsets.UTF_8)
-	            ),
-	            ".json"
-	    );
-		
-		// Capture API details in Extent Report
-	    
-	    	APIExtentReport.logResponseBody(response.asPrettyString());
-	    
-			APIExtentReport.logAPIDetails(
-			        "GET",
-			        "/users/1",
-			        response.getStatusCode()
-			);
-			
-			APIExtentReport.logResponseTime(response.getTime());//get response time
-			
-			APIExtentReport.validateResponseTime(response.getTime()); //validate response time
+		 // Given and When: Send GET request
+		Response response = userAPI.getUser(1);
 			
 			
 			// Then: Validate response

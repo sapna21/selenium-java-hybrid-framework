@@ -5,7 +5,6 @@ import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.APIBase;
 import com.sdet.apiUtils.APIEndpoints;
-import com.sdet.apiUtils.APIExtentReport;
 
 import io.restassured.response.Response;
 
@@ -26,9 +25,7 @@ public class GetInvalidUserTest {
         // Then: Validate error response
         Assert.assertEquals(response.getStatusCode(), 404);
         
-        APIExtentReport.validateResponseTime(response.getTime());
-        
-        APIExtentReport.logResponseTime(response.getTime());
+       
 
     }
 }
